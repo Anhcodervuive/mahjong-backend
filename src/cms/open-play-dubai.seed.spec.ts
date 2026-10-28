@@ -43,6 +43,9 @@ describe('Open Play Dubai CMS seed and API service', () => {
         if (!sections.has(key)) sections.set(key, { id: nextId++, ...create });
         return sections.get(key);
       }),
+      findUnique: jest.fn(async ({ where }: any) =>
+        sections.get(`${where.pageId_key.pageId}:${where.pageId_key.key}`) || null,
+      ),
       update: jest.fn(async ({ where, data }: any) => {
         const section = [...sections.values()].find((item) => item.id === where.id);
         Object.assign(section, data);
@@ -75,7 +78,7 @@ describe('Open Play Dubai CMS seed and API service', () => {
     ]);
     expect((page?.sections[2].content as any).items).toHaveLength(3);
     expect((page?.sections[3].content as any).items).toHaveLength(5);
-    expect((page?.sections[4].content as any).items).toContain('Palm Jumeirah');
+    expect(page?.sections[4].content).not.toHaveProperty('items');
     expect(page?.sections[5].content).toMatchObject({
       image: '/community-social-1.png', buttonLink: '/join-circle',
     });
@@ -99,5 +102,24 @@ describe('Open Play Dubai CMS seed and API service', () => {
     expect((await service.getAllPages()).map((item) => item.slug)).toContain('home');
     expect(prisma.cmsPage.upsert.mock.calls[1][0].update).toEqual({});
     expect(prisma.cmsSection.upsert.mock.calls[7][0].update).toEqual({});
+  });
+
+  it('removes only the obsolete location list from an existing neighbourhood section', async () => {
+    await seedOpenPlayDubaiPage(prisma as unknown as PrismaClient);
+    const page = (await service.getPageBySlug('open-play-dubai'))!;
+    const neighbourhoods = page.sections.find((section) => section.key === 'neighbourhoods')!;
+    await service.updateSection(neighbourhoods.id, {
+      ...neighbourhoods.content as object,
+      title: 'Custom neighbourhood heading',
+      items: ['Unused location'],
+    });
+
+    await seedOpenPlayDubaiPage(prisma as unknown as PrismaClient);
+    expect((await service.getPageBySlug('open-play-dubai'))!.sections.find(
+      (section) => section.key === 'neighbourhoods',
+    )!.content).toMatchObject({ title: 'Custom neighbourhood heading' });
+    expect((await service.getPageBySlug('open-play-dubai'))!.sections.find(
+      (section) => section.key === 'neighbourhoods',
+    )!.content).not.toHaveProperty('items');
   });
 });

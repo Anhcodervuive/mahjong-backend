@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
 
 // Create missing CMS content only: an admin's edits to sections or SEO must survive reseeding.
 export async function seedOpenPlayDubaiPage(prisma: PrismaClient) {
@@ -106,15 +106,6 @@ export async function seedOpenPlayDubaiPage(prisma: PrismaClient) {
           'Our Play Days also take place at locations across Dubai.',
           'As our Circle grows, we look forward to bringing Mahjong to more neighbourhoods across Dubai. Check our booking page for available locations, dates, timings and game formats.',
         ],
-        items: [
-          'Barsha',
-          'Business Bay',
-          'Dubai Hills',
-          'Emirates Hills',
-          'Jumeirah',
-          'Jumeirah Islands',
-          'Palm Jumeirah',
-        ],
         buttonText: 'And more',
         buttonLink: '/play-days-booking',
       },
@@ -159,5 +150,21 @@ export async function seedOpenPlayDubaiPage(prisma: PrismaClient) {
       update: {},
       create: { pageId: page.id, order, ...section },
     });
+  }
+
+  // Older records contain a static list that is no longer used: the frontend
+  // displays live locations from /locations instead. Keep all other CMS edits.
+  const neighbourhoods = await prisma.cmsSection.findUnique({
+    where: { pageId_key: { pageId: page.id, key: 'neighbourhoods' } },
+  });
+  if (neighbourhoods?.content && typeof neighbourhoods.content === 'object' && !Array.isArray(neighbourhoods.content)) {
+    const content = { ...neighbourhoods.content } as Prisma.JsonObject;
+    if ('items' in content) {
+      delete content.items;
+      await prisma.cmsSection.update({
+        where: { id: neighbourhoods.id },
+        data: { content: content as Prisma.InputJsonObject },
+      });
+    }
   }
 }
