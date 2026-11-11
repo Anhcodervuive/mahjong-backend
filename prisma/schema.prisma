@@ -86,6 +86,25 @@ model CmsSection {
   @@unique([pageId, key])
 }
 
+model NewsLike {
+  articleSlug String
+  visitorId   String   @db.VarChar(64)
+  createdAt   DateTime @default(now())
+
+  @@id([articleSlug, visitorId])
+  @@index([articleSlug])
+}
+
+model NewsComment {
+  id          Int      @id @default(autoincrement())
+  articleSlug String
+  visitorId   String   @db.VarChar(64)
+  body        String   @db.VarChar(2000)
+  createdAt   DateTime @default(now())
+
+  @@index([articleSlug, createdAt])
+}
+
 // ------------------------------------------------------
 // 2. PRODUCT HIERARCHY
 // ------------------------------------------------------

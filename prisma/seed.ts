@@ -16,6 +16,7 @@ import { seedTermsAndConditionsPage } from './seeds/terms-and-conditions.seed';
 import { seedFastTrackSplitPages } from './seeds/fast-track-split.seed';
 import { seedOpenPlayDubaiPage } from './seeds/open-play-dubai.seed';
 import { seedBlogPage } from './seeds/blog.seed';
+import { seedNewsPage } from './seeds/news.seed';
 
 const prisma = new PrismaClient();
 
@@ -66,6 +67,7 @@ async function main() {
   await seedFastTrackSplitPages(prisma);
   await seedOpenPlayDubaiPage(prisma);
   await seedBlogPage(prisma);
+  await seedNewsPage(prisma);
 
   console.log('✅ Seeding Completed Successfully!');
 }

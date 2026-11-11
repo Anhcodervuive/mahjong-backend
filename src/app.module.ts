@@ -30,6 +30,7 @@ import { SettingsModule } from './settings/settings.module';
 import { LocationsModule } from './locations/locations.module';
 import { JoinCircleModule } from './join-circle/join-circle.module';
 import { ContactModule } from './contact/contact.module';
+import { NewsModule } from './news/news.module';
 import { HttpLoggingMiddleware } from './common/http-logging.middleware';
 
 @Module({
@@ -64,6 +65,7 @@ import { HttpLoggingMiddleware } from './common/http-logging.middleware';
     LocationsModule,
     JoinCircleModule,
     ContactModule,
+    NewsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
