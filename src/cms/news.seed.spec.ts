@@ -40,7 +40,8 @@ describe('News CMS seed', () => {
   it('creates one repeater containing the featured, gallery and sidebar stories', async () => {
     await seedNewsPage(prisma as unknown as PrismaClient);
     expect(page.slug).toBe('news');
-    expect([...sections.keys()]).toEqual(['articles', 'hero', 'related', 'cta']);
+    expect([...sections.keys()]).toEqual(['articles', 'hero', 'media', 'related', 'cta']);
+    expect(sections.get('media').content.logos).toHaveLength(8);
     expect(sections.get('articles').content.items).toHaveLength(14);
     expect(sections.get('articles').content.items[0]).toMatchObject({ isFeatured: true, author: 'Mahjong Success' });
     expect(sections.get('articles').content.items[0].sections).toHaveLength(3);
@@ -50,16 +51,18 @@ describe('News CMS seed', () => {
     sections.get('hero').content.title = 'Edited News';
     sections.get('articles').content.items[1].title = 'Edited article';
     sections.get('articles').content.items[1].articleUrl = 'https://publisher.example/edited-article';
+    sections.get('media').content.logos[0].name = 'Edited media logo';
     page.metaTitle = 'Edited SEO';
     await seedNewsPage(prisma as unknown as PrismaClient);
 
-    expect(sections.size).toBe(4);
+    expect(sections.size).toBe(5);
     expect(sections.get('hero').content.title).toBe('Edited News');
     expect(sections.get('articles').content.items[1].title).toBe('Edited article');
     expect(sections.get('articles').content.items[1].articleUrl).toBe('https://publisher.example/edited-article');
+    expect(sections.get('media').content.logos[0].name).toBe('Edited media logo');
     expect(page.metaTitle).toBe('Edited SEO');
     expect(prisma.cmsPage.upsert.mock.calls[1][0].update).toEqual({});
-    expect(prisma.cmsSection.upsert.mock.calls[4][0].update).toEqual({});
+    expect(prisma.cmsSection.upsert.mock.calls[5][0].update).toEqual({});
   });
 
   it('migrates existing edited stories into the repeater without losing them', async () => {

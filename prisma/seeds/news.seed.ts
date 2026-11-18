@@ -21,6 +21,20 @@ export async function seedNewsPage(prisma: PrismaClient) {
       },
     },
     {
+      key: 'media', name: 'News Media Logos', content: {
+        logos: [
+          { name: 'BBC', image: '/news-media/bbc.svg' },
+          { name: 'Gulf News', image: '/news-media/gulf-news.svg' },
+          { name: 'Khaleej Times', image: 'https://upload.wikimedia.org/wikipedia/commons/0/09/Khaleej_Times_%282019-07-28%29.svg' },
+          { name: 'The National', image: '/news-media/the-national.svg' },
+          { name: 'WAM', image: '/news-media/wam.png' },
+          { name: 'Dubai Media', image: '/news-media/dubai-media.png' },
+          { name: 'Arabian Business', image: 'https://www.arabianbusiness.com/cloud/2026/09/18/spYtKf8d-Arabian-Business_2026_EN_black_logo.png' },
+          { name: 'Gulf Today', image: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Gulf_Today_logo.png' },
+        ],
+      },
+    },
+    {
       key: 'featured', name: 'Featured News Story', content: {
         author: 'Mahjong Success',
         story: {
