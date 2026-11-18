@@ -130,7 +130,7 @@ export async function seedNewsPage(prisma: PrismaClient) {
         if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return entry;
         const item = { ...entry } as Prisma.JsonObject;
         const defaults: Prisma.JsonObject = {
-          author: 'Mahjong Success', date: '', imageAlt: '', summary: '', sections: [], isFeatured: index === 0,
+          author: 'Mahjong Success', date: '', imageAlt: '', summary: '', sections: [], isFeatured: index === 0, articleUrl: '',
         };
         for (const [key, value] of Object.entries(defaults)) {
           if (!(key in item)) { item[key] = value; changed = true; }

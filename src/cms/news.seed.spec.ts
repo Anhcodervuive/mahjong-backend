@@ -44,17 +44,19 @@ describe('News CMS seed', () => {
     expect(sections.get('articles').content.items).toHaveLength(14);
     expect(sections.get('articles').content.items[0]).toMatchObject({ isFeatured: true, author: 'Mahjong Success' });
     expect(sections.get('articles').content.items[0].sections).toHaveLength(3);
-    expect(sections.get('articles').content.items[1]).toMatchObject({ isFeatured: false, author: 'Mahjong Success', sections: [] });
+    expect(sections.get('articles').content.items[1]).toMatchObject({ isFeatured: false, author: 'Mahjong Success', sections: [], articleUrl: '' });
     expect(sections.get('related').content).not.toHaveProperty('items');
 
     sections.get('hero').content.title = 'Edited News';
     sections.get('articles').content.items[1].title = 'Edited article';
+    sections.get('articles').content.items[1].articleUrl = 'https://publisher.example/edited-article';
     page.metaTitle = 'Edited SEO';
     await seedNewsPage(prisma as unknown as PrismaClient);
 
     expect(sections.size).toBe(4);
     expect(sections.get('hero').content.title).toBe('Edited News');
     expect(sections.get('articles').content.items[1].title).toBe('Edited article');
+    expect(sections.get('articles').content.items[1].articleUrl).toBe('https://publisher.example/edited-article');
     expect(page.metaTitle).toBe('Edited SEO');
     expect(prisma.cmsPage.upsert.mock.calls[1][0].update).toEqual({});
     expect(prisma.cmsSection.upsert.mock.calls[4][0].update).toEqual({});
