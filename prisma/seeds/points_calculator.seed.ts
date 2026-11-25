@@ -1,4 +1,53 @@
-import { PrismaClient } from '@prisma/client';
+import { Prisma, PrismaClient } from '@prisma/client';
+
+export const DEFAULT_CALCULATOR_SETTINGS = {
+  basePoints: 5,
+  instantWinMultiplier: 1,
+  roundLabel: 'Current Round',
+  eastLabel: 'East',
+  eastMinimumPoints: 20,
+  southLabel: 'South',
+  southMinimumPoints: 22,
+  westLabel: 'West',
+  westMinimumPoints: 24,
+  northLabel: 'North',
+  northMinimumPoints: 26,
+  minimumRequiredTemplate: 'Minimum required: {minimum} points',
+  qualifiedTemplate: 'Qualified — score meets the {minimum}-point minimum',
+  notQualifiedTemplate: 'Not qualified — {points} more {unit} required',
+  thresholdNote: 'Immediate-win points are excluded from this threshold. Dice on the Wall and Concealed Gong bonuses remain included.',
+};
+
+export async function seed_points_calculator_settings(prisma: PrismaClient, pageId?: number) {
+  const page = pageId
+    ? { id: pageId }
+    : await prisma.cmsPage.findFirst({
+        where: { slug: { in: ['points-calculator', 'taiwanese-points-calculator'] } },
+        select: { id: true },
+      });
+
+  if (!page) throw new Error('Points calculator CMS page not found');
+
+  const existing = await prisma.cmsSection.findUnique({
+    where: { pageId_key: { pageId: page.id, key: 'multipliers' } },
+  });
+  const existingContent =
+    existing?.content && typeof existing.content === 'object' && !Array.isArray(existing.content)
+      ? existing.content
+      : {};
+  const content = { ...DEFAULT_CALCULATOR_SETTINGS, ...existingContent } as Prisma.InputJsonValue;
+
+  return prisma.cmsSection.upsert({
+    where: { pageId_key: { pageId: page.id, key: 'multipliers' } },
+    update: { content },
+    create: {
+      key: 'multipliers',
+      name: 'Calculator Settings & Multipliers',
+      pageId: page.id,
+      content,
+    },
+  });
+}
 
 export async function seed_points_calculator(prisma: PrismaClient) {
   console.log('Seeding points-calculator...');
@@ -323,22 +372,7 @@ export async function seed_points_calculator(prisma: PrismaClient) {
     }
   });
 
-  await prisma.cmsSection.upsert({
-    where: { pageId_key: { pageId: page.id, key: 'multipliers' } },
-    update: { content: {
-      "basePoints": 5,
-      "instantWinMultiplier": 1
-    } },
-    create: {
-      key: 'multipliers',
-      name: 'Calculator Settings & Multipliers',
-      pageId: page.id,
-      content: {
-        "basePoints": 5,
-        "instantWinMultiplier": 1
-      }
-    }
-  });
+  await seed_points_calculator_settings(prisma, page.id);
 
   await prisma.cmsSection.upsert({
     where: { pageId_key: { pageId: page.id, key: 'category_flowers' } },
