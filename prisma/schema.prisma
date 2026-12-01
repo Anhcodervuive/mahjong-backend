@@ -105,6 +105,18 @@ model NewsComment {
   @@index([articleSlug, createdAt])
 }
 
+model CalculatorLead {
+  id            Int      @id @default(autoincrement())
+  fullName      String   @db.VarChar(120)
+  email         String   @db.VarChar(254)
+  contactNumber String   @db.VarChar(30)
+  calculator    String   @default("taiwanese") @db.VarChar(40)
+  createdAt     DateTime @default(now())
+
+  @@index([email])
+  @@index([createdAt])
+}
+
 // ------------------------------------------------------
 // 2. PRODUCT HIERARCHY
 // ------------------------------------------------------
