@@ -24,7 +24,7 @@ export const MAHJONG_CATEGORY = {
   name: 'Mahjong',
   color: '#FDECEC',
   items: [
-    { id: 'mahjong-win', name: 'MAHJONG WIN', type: 'toggle', points: 5, default: true },
+    { id: 'mahjong-win', name: 'MAHJONG WIN', type: 'toggle', points: 5, default: false },
   ],
 };
 
@@ -138,10 +138,9 @@ export const STANDARD_HANDS_CATEGORY = {
 export const SHEUNG_HANDS_CATEGORY = {
   id: 'sheung-hands',
   icon: '🀙',
-  name: 'Sheung',
+  name: 'Sheungs',
   color: '#EEF2FF',
   items: [
-    { id: 'sheung-sets-heading', name: 'SHEUNG SETS', type: 'heading', default: false },
     { id: 'brother-sheungs-heading', name: 'BROTHER SHEUNGS - Same numbers, same suit', type: 'heading', default: false },
     { id: 'brother-sheungs-two', name: 'TWO SETS', type: 'toggle', points: 5, default: false },
     { id: 'brother-sheungs-three', name: 'THREE SETS', type: 'toggle', points: 15, default: false },
@@ -270,6 +269,7 @@ export const CONCEALED_HANDS_CATEGORY = {
   name: 'Special Concealed Hands',
   color: '#F5F3FF',
   items: [
+    { id: 'orphan-hands-heading', name: 'ORPHAN HANDS', type: 'heading', default: false },
     { id: '13-orphans-hand', name: '13 ORPHANS HAND', type: 'toggle', points: 90, default: false },
     { id: '16-orphans-hand', name: '16 ORPHANS HAND', type: 'toggle', points: 50, default: false },
     { id: '16-orphans-mixed-step-up', name: '16 ORPHANS HAND, MIXED STEP UP', type: 'toggle', points: 55, default: false },
@@ -351,10 +351,10 @@ export const OTHERS_PENALTY_CATEGORY = {
   color: '#FEE2E2',
   description: 'Penalties',
   items: [
-    { id: 'no-mahjong-pot', name: 'NO MAHJONG, EACH PLAYER ADDS TO THE POT', type: 'signed-radio', points: 5, default: 0 },
-    { id: 'peeking-after-closing', name: 'PEEKING AFTER CLOSING', type: 'signed-radio', points: 5, default: 0 },
-    { id: 'concealed-gong-not-shown', name: 'NOT SHOWING CONCEALED GONG AT MAHJONG', type: 'signed-radio', points: 10, default: 0 },
-    { id: 'false-mahjong', name: 'FALSE MAHJONG', type: 'signed-radio', points: 25, default: 0 },
+    { id: 'no-mahjong-pot', name: 'NO MAHJONG, EACH PLAYER ADDS TO THE POT', type: 'signed-radio', points: 5, negativeMultiplier: 1, default: 0 },
+    { id: 'peeking-after-closing', name: 'PEEKING AFTER CLOSING', type: 'signed-radio', points: 5, negativeMultiplier: 3, default: 0 },
+    { id: 'concealed-gong-not-shown', name: 'NOT SHOWING CONCEALED GONG AT MAHJONG', type: 'signed-radio', points: 10, negativeMultiplier: 3, default: 0 },
+    { id: 'false-mahjong', name: 'FALSE MAHJONG', type: 'signed-radio', points: 25, negativeMultiplier: 3, default: 0 },
   ],
 };
 
@@ -535,13 +535,13 @@ export async function seed_points_calculator_sheung_hands(prisma: PrismaClient, 
   return prisma.cmsSection.upsert({
     where: { pageId_key: { pageId: page.id, key: 'category_sheung_hands' } },
     update: {
-      name: 'Scoring Category: Sheung',
+      name: 'Scoring Category: Sheungs',
       content: SHEUNG_HANDS_CATEGORY,
       order: -70,
     },
     create: {
       key: 'category_sheung_hands',
-      name: 'Scoring Category: Sheung',
+      name: 'Scoring Category: Sheungs',
       pageId: page.id,
       content: SHEUNG_HANDS_CATEGORY,
       order: -70,
@@ -707,13 +707,13 @@ export async function seed_points_calculator_concealed_exposed_hands(prisma: Pri
 
   return prisma.cmsSection.upsert({
     where: { pageId_key: { pageId: page.id, key: 'category_concealed_exposed_hands' } },
-    update: { name: 'Scoring Category: Concealed / Exposed Hands', content: CONCEALED_EXPOSED_HANDS_CATEGORY, order: -20 },
+    update: { name: 'Scoring Category: Concealed / Exposed Hands', content: CONCEALED_EXPOSED_HANDS_CATEGORY, order: -89 },
     create: {
       key: 'category_concealed_exposed_hands',
       name: 'Scoring Category: Concealed / Exposed Hands',
       pageId: page.id,
       content: CONCEALED_EXPOSED_HANDS_CATEGORY,
-      order: -20,
+      order: -89,
     },
   });
 }
@@ -730,18 +730,18 @@ export async function seed_points_calculator_early_win_bonus(prisma: PrismaClien
 
   await Promise.all([
     prisma.cmsSection.deleteMany({ where: { pageId: page.id, key: 'category_immediate_points' } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -20 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
   ]);
 
   return prisma.cmsSection.upsert({
     where: { pageId_key: { pageId: page.id, key: 'category_early_win_bonus' } },
-    update: { name: 'Scoring Category: Early Win Bonus', content: EARLY_WIN_BONUS_CATEGORY, order: -15 },
+    update: { name: 'Scoring Category: Early Win Bonus', content: EARLY_WIN_BONUS_CATEGORY, order: -88 },
     create: {
       key: 'category_early_win_bonus',
       name: 'Scoring Category: Early Win Bonus',
       pageId: page.id,
       content: EARLY_WIN_BONUS_CATEGORY,
-      order: -15,
+      order: -88,
     },
   });
 }
@@ -765,8 +765,8 @@ export async function seed_points_calculator_dice_on_the_wall(prisma: PrismaClie
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_gongs' }, data: { order: -50 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_special_hands' }, data: { order: -40 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_hands' }, data: { order: -30 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -20 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -15 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -88 } }),
   ]);
 
   return prisma.cmsSection.upsert({
@@ -801,8 +801,8 @@ export async function seed_points_calculator_others_penalty(prisma: PrismaClient
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_gongs' }, data: { order: -50 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_special_hands' }, data: { order: -40 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_hands' }, data: { order: -30 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -20 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -15 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -88 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_dice_on_the_wall' }, data: { order: -10 } }),
   ]);
 
