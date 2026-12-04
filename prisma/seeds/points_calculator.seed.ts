@@ -40,16 +40,16 @@ export const FLOWERS_AND_HONORS_CATEGORY = {
     { id: 'no-terminals', name: 'NO TERMINALS (No 1s & 9s and No Honors)', type: 'toggle', points: 5, default: false },
     { id: 'flower-count', name: 'EACH FLOWER TILE', type: 'stepper', min: 0, max: 8, pointsPerUnit: 1, default: 0 },
     { id: 'seat-flower', name: 'MATCHING SEAT FLOWER', type: 'toggle', points: 1, default: false },
-    { id: 'mixed-bouquet', name: 'MIXED BOUQUET (IMMEDIATE POINTS)', type: 'toggle', points: 5, default: false },
-    { id: 'pure-bouquet', name: 'PURE BOUQUET (IMMEDIATE POINTS)', type: 'toggle', points: 10, default: false },
+    { id: 'mixed-bouquet', name: 'MIXED BOUQUET (IMMEDIATE POINTS)', type: 'signed-radio', points: 5, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
+    { id: 'pure-bouquet', name: 'PURE BOUQUET (IMMEDIATE POINTS)', type: 'signed-radio', points: 10, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
     { id: 'seven-flowers', name: '7 FLOWERS INSTANT WIN (BASED ON MINIMUM THRESHOLD)', type: 'toggle', points: 20, default: false, instantWin: true },
     { id: 'eight-flowers', name: '8 FLOWERS INSTANT WIN', type: 'toggle', points: 40, default: false, instantWin: true },
     {
       id: 'flowers-instant-win-notes',
       name: 'See notes',
       type: 'popup-note',
-      title: 'Instant Win Points for Flowers',
-      content: 'Instant Win Points for Flowers are based on the round:\n\nEast - 20\nSouth - 22\nWest - 24\nNorth - 26',
+      title: 'Flowers & Honors Notes',
+      content: 'When you get a Mixed Bouquet, you collect 5 points from each player. When it becomes a Pure Bouquet, you collect 10 points from each player again.',
       default: false,
     },
   ],
@@ -119,8 +119,8 @@ export const STANDARD_HANDS_CATEGORY = {
     { id: 'all-step-up-sequential-pair', name: 'ALL STEP UP HAND & SEQUENTIAL PAIR - The hand must be made up of all three suits (Characters, Bamboos, Circles).', type: 'card', points: 30, default: false },
     { id: 'all-step-up-same-suit', name: 'ALL STEP UP HAND - SAME SUIT. Pair can be made with any one Suit or Honor Tiles', type: 'card', points: 90, default: false },
     { id: 'all-pong-hand', name: 'ALL PONG HAND', type: 'card', points: 25, default: false },
-    { id: 'uncle-pong-five-any-pair', name: 'UNCLE PONG HAND - FIVE SETS WITH ANY PAIR', type: 'card', points: 60, default: false },
-    { id: 'uncle-pong-five-sequential-pair', name: 'UNCLE PONG HAND - FIVE SETS WITH SEQUENTIAL PAIR', type: 'card', points: 80, default: false },
+    { id: 'uncle-pong-five-any-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH ANY PAIR', type: 'card', points: 60, default: false },
+    { id: 'uncle-pong-five-sequential-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH SEQUENTIAL PAIR', type: 'card', points: 80, default: false },
     { id: 'terminals-hand', name: 'TERMINALS HAND (PONGS, SHEUNGS & HONOURS)', type: 'card', points: 20, default: false },
     { id: 'terminals-only-hand', name: 'TERMINALS ONLY HAND (WITHOUT HONOUR TILES)', type: 'card', points: 40, default: false },
     { id: 'honors-hand', name: 'HONOURS HAND (ONLY WINDS & DRAGONS)', type: 'card', points: 90, default: false },
@@ -236,7 +236,7 @@ export const GONGS_CATEGORY = {
   items: [
     { id: 'exposed-gong', name: 'EXPOSED GONG = CONCEALED PONG', type: 'toggle', points: 1, default: false },
     { id: 'concealed-gong', name: 'CONCEALED GONG', type: 'toggle', points: 2, default: false },
-    { id: 'concealed-gong-immediate', name: 'CONCEALED GONG (IMMEDIATE POINTS FROM EACH PLAYER)', type: 'toggle', points: 5, default: false },
+    { id: 'concealed-gong-immediate', name: 'CONCEALED GONG (IMMEDIATE POINTS FROM EACH PLAYER)', type: 'signed-radio', points: 5, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
     { id: 'four-in-ways-heading', name: 'FOUR IN 2, 3, 4 WAYS', type: 'heading', default: false },
     { id: 'four-in-two-ways', name: 'FOUR IN 2 WAYS', type: 'toggle', points: 5, default: false },
     { id: 'four-in-three-ways', name: 'FOUR IN 3 WAYS', type: 'toggle', points: 15, default: false },
@@ -256,8 +256,8 @@ export const SPECIAL_HANDS_CATEGORY = {
       id: 'special-hands-notes',
       name: 'See notes',
       type: 'popup-note',
-      title: 'Special Hands Notes',
-      content: 'Dragons may be Pong or Eyes. Add points for Dragon Pongs.',
+      title: 'Jewel Hands Note',
+      content: 'In Jewel Hands, Dragons may be Pong or Eyes. Add points for Dragon Pongs.',
       default: false,
     },
   ],
@@ -285,7 +285,7 @@ export const CONCEALED_HANDS_CATEGORY = {
       name: 'See notes',
       type: 'popup-note',
       title: 'Special Concealed Hands Notes',
-      content: '1. Orphans Hands: 5 Suit Hand points are not allowed.\n\n2. Orphan 16: points may be awarded for Sister Sheungs and Step Ups.\n\n3. No Self Draw points are awarded for any Concealed Hands.',
+      content: '1. Orphans Hands: 5 Suit Hand points are not allowed.\n\n2. Orphan 16: points may be awarded for Sister Sheungs, Step Ups & Good Eye.\n\n3. No Self Draw points are awarded for any Concealed Hands.',
       default: false,
     },
   ],
@@ -315,6 +315,19 @@ export const EARLY_WIN_BONUS_CATEGORY = {
     { id: 'human-hand', name: 'HUMAN HAND - WIN WITH 4 OR LESS DISCARDS IN THE SEA', type: 'toggle', points: 80, default: false },
     { id: 'heavenly-hand-east', name: 'HEAVENLY HAND - EAST', type: 'toggle', points: 100, default: false },
     { id: 'earthly-hand', name: 'EARTHLY HAND - SOUTH, WEST, NORTH', type: 'toggle', points: 90, default: false },
+  ],
+};
+
+export const IMMEDIATE_POINTS_CATEGORY = {
+  id: 'immediate-points',
+  name: 'Immediate Points',
+  color: '#FEF3C7',
+  description: 'Immediate payments between players.',
+  items: [
+    { id: 'triple-dice-one-to-five', name: 'THROWING A TRIPLE (1,1,1) FROM 1-5 (PLAYERS TO PAY THE DEALER)', type: 'signed-radio', points: 5, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
+    { id: 'triple-dice-six', name: 'THROWING A TRIPLE (6,6,6) (PLAYERS TO PAY THE DEALER)', type: 'signed-radio', points: 10, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
+    { id: 'chasing-honor-tile', name: 'CHASING AN HONOR TILE (INITIATOR TO PAY)', type: 'signed-radio', points: 5, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
+    { id: 'chasing-suit-tile', name: 'CHASING A SUIT TILE (INITIATOR TO PAY)', type: 'signed-radio', points: 10, positiveMultiplier: 3, negativeMultiplier: 1, negativeFirst: true, immediatePayment: true, default: 0 },
   ],
 };
 
@@ -355,6 +368,16 @@ export const OTHERS_PENALTY_CATEGORY = {
     { id: 'peeking-after-closing', name: 'PEEKING AFTER CLOSING', type: 'signed-radio', points: 5, negativeMultiplier: 3, default: 0 },
     { id: 'concealed-gong-not-shown', name: 'NOT SHOWING CONCEALED GONG AT MAHJONG', type: 'signed-radio', points: 10, negativeMultiplier: 3, default: 0 },
     { id: 'false-mahjong', name: 'FALSE MAHJONG', type: 'signed-radio', points: 25, negativeMultiplier: 3, default: 0 },
+  ],
+};
+
+export const LOSER_POINTS_CATEGORY = {
+  id: 'loser-points',
+  name: 'Loser Points to Pay',
+  color: '#FECACA',
+  description: "Enter the loser's points. The amount is always deducted.",
+  items: [
+    { id: 'loser-points-to-pay', name: 'LOSER POINTS', type: 'negative-input', default: 0 },
   ],
 };
 
@@ -702,7 +725,6 @@ export async function seed_points_calculator_concealed_exposed_hands(prisma: Pri
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_gongs' }, data: { order: -50 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_special_hands' }, data: { order: -40 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_hands' }, data: { order: -30 } }),
-    prisma.cmsSection.deleteMany({ where: { pageId: page.id, key: 'category_immediate_points' } }),
   ]);
 
   return prisma.cmsSection.upsert({
@@ -729,7 +751,6 @@ export async function seed_points_calculator_early_win_bonus(prisma: PrismaClien
   if (!page) throw new Error('Points calculator CMS page not found');
 
   await Promise.all([
-    prisma.cmsSection.deleteMany({ where: { pageId: page.id, key: 'category_immediate_points' } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
   ]);
 
@@ -742,6 +763,29 @@ export async function seed_points_calculator_early_win_bonus(prisma: PrismaClien
       pageId: page.id,
       content: EARLY_WIN_BONUS_CATEGORY,
       order: -88,
+    },
+  });
+}
+
+export async function seed_points_calculator_immediate_points(prisma: PrismaClient, pageId?: number) {
+  const page = pageId
+    ? { id: pageId }
+    : await prisma.cmsPage.findFirst({
+        where: { slug: { in: ['points-calculator', 'taiwanese-points-calculator'] } },
+        select: { id: true },
+      });
+
+  if (!page) throw new Error('Points calculator CMS page not found');
+
+  return prisma.cmsSection.upsert({
+    where: { pageId_key: { pageId: page.id, key: 'category_immediate_points' } },
+    update: { name: 'Scoring Category: Immediate Points', content: IMMEDIATE_POINTS_CATEGORY, order: -15 },
+    create: {
+      key: 'category_immediate_points',
+      name: 'Scoring Category: Immediate Points',
+      pageId: page.id,
+      content: IMMEDIATE_POINTS_CATEGORY,
+      order: -15,
     },
   });
 }
@@ -767,6 +811,7 @@ export async function seed_points_calculator_dice_on_the_wall(prisma: PrismaClie
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_hands' }, data: { order: -30 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -88 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_immediate_points' }, data: { order: -15 } }),
   ]);
 
   return prisma.cmsSection.upsert({
@@ -803,6 +848,7 @@ export async function seed_points_calculator_others_penalty(prisma: PrismaClient
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_hands' }, data: { order: -30 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_concealed_exposed_hands' }, data: { order: -89 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_early_win_bonus' }, data: { order: -88 } }),
+    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_immediate_points' }, data: { order: -15 } }),
     prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_dice_on_the_wall' }, data: { order: -10 } }),
   ]);
 
@@ -815,6 +861,29 @@ export async function seed_points_calculator_others_penalty(prisma: PrismaClient
       pageId: page.id,
       content: OTHERS_PENALTY_CATEGORY,
       order: 0,
+    },
+  });
+}
+
+export async function seed_points_calculator_loser_points(prisma: PrismaClient, pageId?: number) {
+  const page = pageId
+    ? { id: pageId }
+    : await prisma.cmsPage.findFirst({
+        where: { slug: { in: ['points-calculator', 'taiwanese-points-calculator'] } },
+        select: { id: true },
+      });
+
+  if (!page) throw new Error('Points calculator CMS page not found');
+
+  return prisma.cmsSection.upsert({
+    where: { pageId_key: { pageId: page.id, key: 'category_loser_points' } },
+    update: { name: 'Scoring Category: Loser Points to Pay', content: LOSER_POINTS_CATEGORY, order: 10 },
+    create: {
+      key: 'category_loser_points',
+      name: 'Scoring Category: Loser Points to Pay',
+      pageId: page.id,
+      content: LOSER_POINTS_CATEGORY,
+      order: 10,
     },
   });
 }
@@ -900,6 +969,8 @@ export async function seed_points_calculator(prisma: PrismaClient) {
   await seed_points_calculator_concealed_hands(prisma, page.id);
   await seed_points_calculator_concealed_exposed_hands(prisma, page.id);
   await seed_points_calculator_early_win_bonus(prisma, page.id);
+  await seed_points_calculator_immediate_points(prisma, page.id);
   await seed_points_calculator_dice_on_the_wall(prisma, page.id);
   await seed_points_calculator_others_penalty(prisma, page.id);
+  await seed_points_calculator_loser_points(prisma, page.id);
 }
