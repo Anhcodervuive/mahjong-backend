@@ -73,4 +73,23 @@ describe('PromoCodesService', () => {
       }),
     ).rejects.toThrow(BadRequestException);
   });
+
+  it('allows reuse when the previous payment is still pending', async () => {
+    prisma.booking.findFirst.mockResolvedValue(null);
+
+    await service.validateAndCalculate({
+      code: 'TRAIN25',
+      sessionId: 3,
+      participantCount: 1,
+      contactEmail: 'player@example.com',
+    });
+
+    expect(prisma.booking.findFirst).toHaveBeenCalledWith({
+      where: {
+        promoCodeId: 7,
+        contactEmail: 'player@example.com',
+        status: BookingStatus.SUCCESS,
+      },
+    });
+  });
 });

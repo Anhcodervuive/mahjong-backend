@@ -136,18 +136,11 @@ export class PromoCodesService {
     }
 
     const contactEmail = dto.contactEmail.trim().toLowerCase();
-    const recentPendingCutoff = new Date(Date.now() - 15 * 60 * 1000);
     const priorUse = await this.prisma.booking.findFirst({
       where: {
         promoCodeId: promoCode.id,
         contactEmail,
-        OR: [
-          { status: BookingStatus.SUCCESS },
-          {
-            status: BookingStatus.PENDING,
-            createdAt: { gte: recentPendingCutoff },
-          },
-        ],
+        status: BookingStatus.SUCCESS,
       },
     });
     if (priorUse)
