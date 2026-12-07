@@ -32,6 +32,7 @@ import { JoinCircleModule } from './join-circle/join-circle.module';
 import { ContactModule } from './contact/contact.module';
 import { NewsModule } from './news/news.module';
 import { CalculatorLeadsModule } from './calculator-leads/calculator-leads.module';
+import { PromoCodesModule } from './promo-codes/promo-codes.module';
 import { HttpLoggingMiddleware } from './common/http-logging.middleware';
 
 @Module({
@@ -68,6 +69,7 @@ import { HttpLoggingMiddleware } from './common/http-logging.middleware';
     ContactModule,
     NewsModule,
     CalculatorLeadsModule,
+    PromoCodesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

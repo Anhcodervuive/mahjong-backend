@@ -4,6 +4,7 @@ import { PaymentService } from '../payment/payment.service';
 import { EmailService } from '../email/email.service';
 import { Smtp2goService } from '../smtp2go/smtp2go.service';
 import { JoinCircleService } from '../join-circle/join-circle.service';
+import { PromoCodesService } from '../promo-codes/promo-codes.service';
 import * as bcrypt from 'bcrypt';
 import dayjs from 'dayjs';
 
@@ -65,6 +66,7 @@ export class BookingService {
     private readonly emailService: EmailService,
     private readonly smtp2goService: Smtp2goService,
     private readonly joinCircleService: JoinCircleService,
+    private readonly promoCodesService: PromoCodesService,
   ) {}
 
   async createBooking(data: any): Promise<{ paymentUrl: string }> {
@@ -101,7 +103,18 @@ export class BookingService {
       }
       
       const unitPrice = parseFloat(session.pricePerPerson.toString()) + (serviceOption ? parseFloat(serviceOption.price.toString()) : 0);
-      const totalAmount = unitPrice * data.participants.length;
+      const originalTotalAmount = unitPrice * data.participants.length;
+      const promo = data.promoCode
+        ? await this.promoCodesService.validateAndCalculate({
+            code: data.promoCode,
+            sessionId,
+            serviceOptionId,
+            participantCount: data.participants.length,
+            contactEmail: cleanContactEmail,
+          })
+        : null;
+      const discountAmount = promo?.discountAmount ?? 0;
+      const totalAmount = promo?.totalAmount ?? originalTotalAmount;
 
       // Parse bookingDate correctly as UTC to prevent timezone shifts
       // Expecting data.bookingDate to be in 'YYYY-MM-DD' format
@@ -254,6 +267,10 @@ export class BookingService {
           unitPrice,
           quantity: data.participants.length,
           totalAmount,
+          originalTotalAmount,
+          discountAmount,
+          appliedPromoCode: promo?.code || null,
+          promoCodeId: promo?.promoCodeId || null,
           status: 'PENDING',
           participants: {
             create: data.participants.map((p: any) => {

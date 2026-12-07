@@ -8,6 +8,7 @@ import { PaymentModule } from '../payment/payment.module';
 import { EmailModule } from '../email/email.module';
 import { Smtp2goModule } from '../smtp2go/smtp2go.module';
 import { JoinCircleModule } from '../join-circle/join-circle.module';
+import { PromoCodesModule } from '../promo-codes/promo-codes.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { JoinCircleModule } from '../join-circle/join-circle.module';
     EmailModule,
     Smtp2goModule,
     JoinCircleModule,
+    PromoCodesModule,
   ],
   providers: [BookingService],
   controllers: [BookingController, PaymentController],
