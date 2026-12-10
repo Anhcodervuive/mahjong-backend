@@ -108,28 +108,50 @@ export const STANDARD_HANDS_CATEGORY = {
   name: 'Hand Structure',
   color: '#FDF4FF',
   items: [
+    { id: 'hand-structure-tiles-heading', name: 'TILES', type: 'heading', default: false },
     { id: 'pure-suit-hand', name: 'PURE SUIT HAND', type: 'card', points: 90, default: false },
     { id: 'semi-pure-hand', name: 'SEMI PURE HAND', type: 'card', points: 30, default: false },
     { id: 'two-suit-flowers-no-honors', name: 'TWO SUIT HAND (WITH FLOWERS BUT NO HONOURS)', type: 'card', points: 5, default: false },
     { id: 'two-suit-no-flowers-honors', name: 'TWO SUIT HAND (NO FLOWERS, NO HONOURS)', type: 'card', points: 15, default: false },
     { id: 'five-suit-hand', name: 'FIVE SUIT HAND (ALL SUITS + WINDS + DRAGONS)', type: 'card', points: 10, default: false },
-    { id: 'all-sheung-flowers-honors', name: 'ALL SHEUNG HAND (WITH FLOWERS AND HONORS)', type: 'card', points: 5, default: false },
-    { id: 'all-sheung-no-flowers-honors', name: 'ALL SHEUNG HAND (NO FLOWERS & NO HONOURS)', type: 'card', points: 15, default: false },
-    { id: 'all-step-up-mixed-any-pair', name: 'ALL STEP UP HAND MIXED SUITS & ANY PAIR - The hand must be made up of all three suits (Characters, Bamboos, Circles). Eyes can be Suit or Honors', type: 'card', points: 20, default: false },
-    { id: 'all-step-up-sequential-pair', name: 'ALL STEP UP HAND & SEQUENTIAL PAIR - The hand must be made up of all three suits (Characters, Bamboos, Circles).', type: 'card', points: 30, default: false },
-    { id: 'all-step-up-same-suit', name: 'ALL STEP UP HAND - SAME SUIT. Pair can be made with any one Suit or Honor Tiles', type: 'card', points: 90, default: false },
-    { id: 'all-pong-hand', name: 'ALL PONG HAND', type: 'card', points: 25, default: false },
-    { id: 'uncle-pong-five-any-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH ANY PAIR', type: 'card', points: 60, default: false },
-    { id: 'uncle-pong-five-sequential-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH SEQUENTIAL PAIR', type: 'card', points: 80, default: false },
-    { id: 'terminals-hand', name: 'TERMINALS HAND (PONGS, SHEUNGS & HONOURS)', type: 'card', points: 20, default: false },
-    { id: 'terminals-only-hand', name: 'TERMINALS ONLY HAND (WITHOUT HONOUR TILES)', type: 'card', points: 40, default: false },
     { id: 'honors-hand', name: 'HONOURS HAND (ONLY WINDS & DRAGONS)', type: 'card', points: 90, default: false },
+    { id: 'jewel-hand', name: 'JEWEL HAND-JADE/RUBY/DIAMOND/SAPPHIRE', type: 'card', points: 20, default: false },
+    { id: 'chicken-hand', name: 'CHICKEN HAND', type: 'card', points: 20, default: false },
     {
       id: 'hand-structure-notes',
       name: 'See notes',
       type: 'popup-note',
       title: 'Hand Structure Notes',
-      content: '1. All Sheung Hands without Flowers & Honors include 5 points for no Flowers and no Honors.\n\n2. Terminal Hands: points for Brother/Sister sets may be added.\n\n3. The 90 points for Honors Hands do not include Concealed Pongs, Round/Seat Winds, Big/Little Winds, or Big/Little Dragons, so those points may also be awarded.',
+      content: 'In Jewel Hands, Dragons may be Pong or Eyes. Add points for Dragon Pongs.\n\nHonors Hands 90 points do not include any Concealed Pongs, Round/ Seat Winds, Big/Little Winds or Big/Little Dragons, so you can award points.',
+      default: false,
+    },
+    { id: 'all-sheung-hands-heading', name: 'SHEUNG HANDS', type: 'heading', default: false },
+    { id: 'all-sheung-flowers-honors', name: 'ALL SHEUNG HAND (WITH FLOWERS AND HONORS)', type: 'card', points: 5, default: false },
+    { id: 'all-sheung-no-flowers-honors', name: 'ALL SHEUNG HAND (NO FLOWERS & NO HONOURS)', type: 'card', points: 15, default: false },
+    { id: 'all-step-up-mixed-any-pair', name: 'ALL STEP UP HAND MIXED SUITS & ANY PAIR-The hand must be made up of all three suits (Characters, Bamboos, Circles). Eyes can be Suit or Honors', type: 'card', points: 20, default: false },
+    { id: 'all-step-up-sequential-pair', name: 'ALL STEP UP HAND & SEQUENTIAL PAIR -The hand must be made up of all three suits (Characters, Bamboos, Circles).', type: 'card', points: 30, default: false },
+    { id: 'all-step-up-same-suit', name: 'ALL STEP UP HAND-SAME SUIT. Pair can be made with any one Suit or Honor Tiles', type: 'card', points: 90, default: false },
+    {
+      id: 'all-sheung-hands-notes',
+      name: 'See notes',
+      type: 'popup-note',
+      title: 'Sheung Hands Note',
+      content: 'All Sheung hands without Flowers & Honors includes 5 points for no flowers & no honors.',
+      default: false,
+    },
+    { id: 'all-pong-hands-heading', name: 'PONG HANDS', type: 'heading', default: false },
+    { id: 'all-pong-hand', name: 'ALL PONG HAND', type: 'card', points: 25, default: false },
+    { id: 'uncle-pong-five-any-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH ANY PAIR', type: 'card', points: 60, default: false },
+    { id: 'uncle-pong-five-sequential-pair', name: 'UNCLE PONG HAND - FIVE SEQUENTIAL PONGS WITH SEQUENTIAL PAIR', type: 'card', points: 80, default: false },
+    { id: 'terminal-hands-heading', name: 'TERMINAL HANDS', type: 'heading', default: false },
+    { id: 'terminals-hand', name: 'TERMINALS HAND (PONGS, SHEUNGS & HONOURS)', type: 'card', points: 20, default: false },
+    { id: 'terminals-only-hand', name: 'TERMINALS ONLY HAND (WITHOUT HONOUR TILES)', type: 'card', points: 40, default: false },
+    {
+      id: 'terminal-hands-notes',
+      name: 'See notes',
+      type: 'popup-note',
+      title: 'Terminal Hands Note',
+      content: 'Terminal Hands- For Brother/ Sister sets, points maybe added and notes will be in popup.',
       default: false,
     },
   ],
@@ -244,25 +266,6 @@ export const GONGS_CATEGORY = {
   ],
 };
 
-export const SPECIAL_HANDS_CATEGORY = {
-  id: 'special-hands',
-  icon: '⭐',
-  name: 'Special Hands',
-  color: '#FFF7ED',
-  items: [
-    { id: 'jewel-hand', name: 'JEWEL HAND - JADE / RUBY / DIAMOND / SAPPHIRE', type: 'toggle', points: 20, default: false },
-    { id: 'chicken-hand', name: 'CHICKEN HAND', type: 'toggle', points: 20, default: false },
-    {
-      id: 'special-hands-notes',
-      name: 'See notes',
-      type: 'popup-note',
-      title: 'Jewel Hands Note',
-      content: 'In Jewel Hands, Dragons may be Pong or Eyes. Add points for Dragon Pongs.',
-      default: false,
-    },
-  ],
-};
-
 export const CONCEALED_HANDS_CATEGORY = {
   id: 'concealed-hands',
   icon: '🀫',
@@ -300,7 +303,7 @@ export const CONCEALED_EXPOSED_HANDS_CATEGORY = {
     { id: 'concealed-hand-self-drawn', name: 'CONCEALED HAND, SELF DRAWN. NO TILES EXPOSED, EXCEPT FOR FLOWERS & EXPOSED GONG(S).', type: 'toggle', points: 10, default: false },
     { id: 'concealed-hand-sea', name: 'CONCEALED HAND, WINNING TILE FROM THE SEA. NO TILES EXPOSED, EXCEPT FOR FLOWERS & EXPOSED GONG(S).', type: 'toggle', points: 5, default: false },
     { id: 'fully-exposed-self-drawn', name: 'FULLY EXPOSED HAND, LAST MAN STANDING, SELF DRAWN', type: 'toggle', points: 10, default: false },
-    { id: 'exposed-last-tile-sea', name: 'EXPOSED, LAST MAN STANDING, LAST TILE FROM SEA', type: 'toggle', points: 15, default: false },
+    { id: 'exposed-last-tile-sea', name: 'FULLY EXPOSED, LAST MAN STANDING, WINNING TILE FROM THE SEA', type: 'toggle', points: 15, default: false },
   ],
 };
 
@@ -395,7 +398,6 @@ export async function seed_points_calculator_flowers(prisma: PrismaClient, pageI
     where: { pageId: page.id, key: 'category_winning_conditions' },
     data: { order: -105 },
   });
-
   return prisma.cmsSection.upsert({
     where: { pageId_key: { pageId: page.id, key: 'category_flowers' } },
     update: {
@@ -520,6 +522,9 @@ export async function seed_points_calculator_standard_hands(prisma: PrismaClient
   await prisma.cmsSection.updateMany({
     where: { pageId: page.id, key: 'category_winning_conditions' },
     data: { order: -105 },
+  });
+  await prisma.cmsSection.deleteMany({
+    where: { pageId: page.id, key: 'category_special_hands' },
   });
 
   return prisma.cmsSection.upsert({
@@ -651,25 +656,8 @@ export async function seed_points_calculator_special_hands(prisma: PrismaClient,
 
   if (!page) throw new Error('Points calculator CMS page not found');
 
-  await Promise.all([
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_flowers' }, data: { order: -100 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_winning_conditions' }, data: { order: -105 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_hand_structure' }, data: { order: -80 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_sheung_hands' }, data: { order: -70 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_winds_dragons' }, data: { order: -60 } }),
-    prisma.cmsSection.updateMany({ where: { pageId: page.id, key: 'category_gongs' }, data: { order: -50 } }),
-  ]);
-
-  return prisma.cmsSection.upsert({
-    where: { pageId_key: { pageId: page.id, key: 'category_special_hands' } },
-    update: { name: 'Scoring Category: Special Hands', content: SPECIAL_HANDS_CATEGORY, order: -40 },
-    create: {
-      key: 'category_special_hands',
-      name: 'Scoring Category: Special Hands',
-      pageId: page.id,
-      content: SPECIAL_HANDS_CATEGORY,
-      order: -40,
-    },
+  return prisma.cmsSection.deleteMany({
+    where: { pageId: page.id, key: 'category_special_hands' },
   });
 }
 

@@ -4,7 +4,7 @@ import { seed_points_calculator_special_hands } from '../prisma/seeds/points_cal
 const prisma = new PrismaClient();
 
 seed_points_calculator_special_hands(prisma)
-  .then(() => console.log('Special Hands calculator category seeded successfully.'))
+  .then(() => console.log('Legacy Special Hands calculator category removed successfully.'))
   .catch((error) => {
     console.error(error);
     process.exitCode = 1;
