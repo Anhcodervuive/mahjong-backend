@@ -66,7 +66,7 @@ export const WINNING_TILE_CATEGORY = {
     { id: 'winning-tile-flower-wall', name: 'SELF-DRAW FROM FLOWER WALL', type: 'toggle', points: 5, default: false },
     { id: 'winning-tile-self-drawn-gong', name: 'SELF DRAWN GONG', type: 'toggle', points: 30, default: false },
     { id: 'winning-tile-robbing-gong', name: 'WIN BY ROBBING A GONG (FROM GONG PLAYER TO MAHJONG PLAYER)', type: 'toggle', points: 10, default: false },
-    { id: 'winning-tile-seabed-wall', name: 'SEABED HAND, LAST TILE FROM WALL, SCOOPING THE MOON FROM THE SEABED', type: 'toggle', points: 20, default: false },
+    { id: 'winning-tile-seabed-wall', name: 'SEABED HAND, LAST TILE FROM WALL, SCOOPING THE MOON FROM THE SEA', type: 'toggle', points: 20, default: false },
   ],
 };
 
@@ -130,7 +130,7 @@ export const STANDARD_HANDS_CATEGORY = {
     { id: 'all-sheung-no-flowers-honors', name: 'ALL SHEUNG HAND (NO FLOWERS & NO HONOURS)', type: 'card', points: 15, default: false },
     { id: 'all-step-up-mixed-any-pair', name: 'ALL STEP UP HAND MIXED SUITS & ANY PAIR-The hand must be made up of all three suits (Characters, Bamboos, Circles). Eyes can be Suit or Honors', type: 'card', points: 20, default: false },
     { id: 'all-step-up-sequential-pair', name: 'ALL STEP UP HAND & SEQUENTIAL PAIR -The hand must be made up of all three suits (Characters, Bamboos, Circles).', type: 'card', points: 30, default: false },
-    { id: 'all-step-up-same-suit', name: 'ALL STEP UP HAND-SAME SUIT. Pair can be made with any one Suit or Honor Tiles', type: 'card', points: 90, default: false },
+    { id: 'all-step-up-same-suit', name: 'ALL STEP UP HAND-SAME SUIT. Eyes can be Suit or Honors', type: 'card', points: 90, default: false },
     {
       id: 'all-sheung-hands-notes',
       name: 'See notes',
@@ -151,7 +151,7 @@ export const STANDARD_HANDS_CATEGORY = {
       name: 'See notes',
       type: 'popup-note',
       title: 'Terminal Hands Note',
-      content: 'Terminal Hands- For Brother/ Sister sets, points maybe added and notes will be in popup.',
+      content: 'Terminal Hands- For Brother/ Sister sets, points maybe added.',
       default: false,
     },
   ],
@@ -276,7 +276,9 @@ export const CONCEALED_HANDS_CATEGORY = {
     { id: '13-orphans-hand', name: '13 ORPHANS HAND', type: 'toggle', points: 90, default: false },
     { id: '16-orphans-hand', name: '16 ORPHANS HAND', type: 'toggle', points: 50, default: false },
     { id: '16-orphans-mixed-step-up', name: '16 ORPHANS HAND, MIXED STEP UP', type: 'toggle', points: 55, default: false },
+    { id: '16-orphans-sisters', name: '16 ORPHANS HAND, WITH SISTERS (ALL 3 SUITS)', type: 'toggle', points: 55, default: false },
     { id: '16-orphans-terminals', name: '16 ORPHANS HAND WITH TERMINALS (ALL 3 SUITS)', type: 'toggle', points: 60, default: false },
+    { id: '16-orphans-terminals-sisters', name: '16 ORPHANS HAND WITH TERMINALS & SISTERS (ALL 3 SUITS)', type: 'toggle', points: 65, default: false },
     { id: 'nico-nico-heading', name: 'NICO NICO HANDS', type: 'heading', default: false },
     { id: 'nico-nico-hand', name: 'NICO NICO HAND', type: 'toggle', points: 40, default: false },
     { id: 'nico-nico-three-sequential-pairs', name: 'NICO NICO WITH 3 SEQUENTIAL PAIRS', type: 'toggle', points: 45, default: false },
