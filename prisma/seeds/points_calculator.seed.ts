@@ -341,7 +341,7 @@ export const DICE_ON_THE_WALL_CATEGORY = {
   icon: '🎲',
   name: 'Dice on the Wall',
   color: '#DBEAFE',
-  description: 'Dealer has won consecutive games.',
+  description: 'Dealer has consecutive wins.',
   items: [
     {
       id: 'dice-on-the-wall-count',
@@ -355,7 +355,7 @@ export const DICE_ON_THE_WALL_CATEGORY = {
     },
     {
       id: 'dice-on-the-wall-score-note',
-      name: '1 Dice on the Wall = 2 consecutive games = 3 points\n2 Dice on the Wall = 3 consecutive games = 5 points\n3 Dice on the Wall = 4 consecutive games = 7 points\n4 Dice on the Wall = 5 consecutive games = 9 points\n5 Dice on the Wall = 6 consecutive games = 11 points\n\nNo limit. For each win beyond 5, add an additional 2 points per sequence.',
+      name: '1 Dice on the Wall = 2 consecutive wins = 3 points\n2 Dice on the Wall = 3 consecutive wins = 5 points\n3 Dice on the Wall = 4 consecutive wins = 7 points\n4 Dice on the Wall = 5 consecutive wins = 9 points\n5 Dice on the Wall = 6 consecutive wins = 11 points\n\nNo limit. For each win beyond 5, add an additional 2 points per sequence.',
       type: 'note',
       default: false,
     },
