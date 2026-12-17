@@ -35,6 +35,15 @@ function formatPhoneNumber(phone?: string): string {
   return `+971 ${trimmed}`;
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 export interface EmailTemplateConfig {
   headerTitle?: string;
   confirmationTitle?: string;
@@ -1398,6 +1407,50 @@ export class EmailService {
       this.logger.log(`Booking admin notification email sent to ${adminEmail}, cc: ${ccEmail}`);
     } catch (error) {
       this.logger.error(`Failed to send booking admin notification email`, error);
+    }
+  }
+
+  async sendCalculatorAccountEmail(email: string, name: string, temporaryPassword: string) {
+    const frontendUrl = (this.configService.get<string>('FRONTEND_URL') || 'https://mahjongsuccess.com').replace(/\/+$/, '');
+    const loginUrl = `${frontendUrl}/login`;
+    const safeEmail = escapeHtml(email);
+    const safeName = escapeHtml(name);
+    const safePassword = escapeHtml(temporaryPassword);
+    const htmlContent = `
+      <div style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #fcfbf9; border: 1px solid #e8e4dc; border-radius: 12px; overflow: hidden;">
+        <div style="background-color: #071F1B; padding: 30px 20px; text-align: center; border-bottom: 3px solid #D4AF6A;">
+          <h1 style="color: #ffffff; margin: 0; font-size: 26px; font-family: Georgia, serif;">Mahjong Success</h1>
+          <p style="color: #D4AF6A; margin: 5px 0 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Your Account Details</p>
+        </div>
+        <div style="padding: 35px 30px; background-color: #ffffff; color: #333333; line-height: 1.6;">
+          <h2 style="color: #071F1B; margin-top: 0; font-size: 20px; font-family: Georgia, serif;">Hello ${safeName},</h2>
+          <p style="font-size: 14px; color: #555555;">Your Mahjong Success account was created when you submitted the Taiwanese Points Calculator form.</p>
+          <div style="background-color: #fdfbf7; border-left: 4px solid #D4AF6A; padding: 18px; margin: 25px 0; font-size: 14px;">
+            <p style="margin: 0 0 8px;"><strong>Username:</strong> ${safeEmail}</p>
+            <p style="margin: 0;"><strong>Temporary password:</strong> ${safePassword}</p>
+          </div>
+          <p style="font-size: 14px; color: #555555;">For security, use Forgot Password on the login page to replace your temporary password.</p>
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="${loginUrl}" style="display: inline-block; background-color: #891A1A; color: #ffffff; text-decoration: none; font-weight: bold; padding: 14px 36px; border-radius: 30px; text-transform: uppercase; font-size: 14px;">LOG IN TO ACCOUNT</a>
+          </div>
+        </div>
+        <div style="background-color: #071F1B; padding: 25px 20px; text-align: center; font-size: 12px; color: #d1dbd8;">
+          <p style="margin: 0;">Mahjong Success &copy; ${new Date().getFullYear()}</p>
+          <p style="margin: 5px 0 0; color: #6e827d;">This is an automated system email.</p>
+        </div>
+      </div>
+    `;
+
+    try {
+      await this.transporter.sendMail({
+        from: '"Mahjong Success" <' + this.configService.get<string>('SMTP_USER') + '>',
+        to: email,
+        subject: 'Your Mahjong Success Account Details',
+        html: htmlContent,
+      });
+      this.logger.log(`Calculator account email sent to ${email}`);
+    } catch (error) {
+      this.logger.error(`Failed to send calculator account email to ${email}`, error);
     }
   }
 
