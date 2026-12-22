@@ -27,6 +27,8 @@
     "db:seed:open-play-dubai": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-open-play-dubai.ts",
     "db:seed:blog": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-blog.ts",
     "db:seed:news": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-news.ts",
+    "db:seed:international-points-calculator": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-international-points-calculator.ts",
+    "db:seed:international-points-calculator:prod": "npx dotenv-cli -e .env.production -- npx ts-node scripts/seed-international-points-calculator.ts",
     "db:seed:points-calculator-settings": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-points-calculator-settings.ts",
     "db:seed:points-calculator-mahjong": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-points-calculator-mahjong.ts",
     "db:seed:points-calculator-flowers": "npx dotenv-cli -e .env -- npx ts-node scripts/seed-points-calculator-flowers.ts",
